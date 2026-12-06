@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="tl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interactive Prompt Breakdown & 100-Step Roadmap</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            900: '#14532d',
+                            accent: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/20">
+                        AI
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                            DevPrompt Master
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden sm:block">Interactive AI Learning & Vault System</p>
+                    </div>
+                </div>
+
+                <!-- Nav Links & Live Stamp -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <!-- Realtime Timestamp -->
+                    <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center gap-2 text-xs font-mono">
+                        <i class="fa-regular fa-clock text-cyan-400 animate-pulse"></i>
+                        <span id="liveTimestamp" class="text-slate-300">YYYY-MM-DD 00:00:00</span>
+                    </div>
+
+                    <!-- Navigation Action Buttons -->
+                    <nav class="hidden md:flex items-center gap-2">
+                        <a href="#promptSection" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition">Original Prompt</a>
+                        <a href="#definitionsSection" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition">Definitions</a>
+                        <a href="#toolsSection" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition">Interactive Tools</a>
+                        <a href="#roadmapSection" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition">100 Roadmap</a>
+                    </nav>
+
+                    <button onclick="openModal('infoModal')" class="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold text-xs px-3 py-2 rounded-lg shadow-md transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-vault"></i> Security Vault
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
+                    <i class="fa-solid fa-sparkles"></i> AI Prompt Interactive Engine
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    Subukan at Suriin ang Iyong <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">AI Prompt Requirement</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Welcome sa iyong personal web app platform! Dito naka-save at interactive na napag-aaralan ang iyong buong query para sa modern web development, audio/visual features, local offline retention, at ang **100 Step No-Shortcut Learning Roadmap**.
+                </p>
+
+                <!-- Status Badges -->
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Offline Storage Status: <strong class="text-emerald-400" id="storageStatusText">Active</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs">
+                        <i class="fa-solid fa-database text-cyan-400"></i>
+                        <span>Saved Records: <strong class="text-cyan-400" id="recordCount">0</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXACT VERBATIM PROMPT SHOWCASE -->
+        <section id="promptSection" class="bg-slate-900/60 rounded-2xl border border-slate-800 p-6 shadow-xl backdrop-blur-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-quote-left text-cyan-400"></i> Ang Iyong Prompt (Original Verbatim Copy)
+                </h3>
+                <button onclick="copyVerbatimPrompt()" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> <span id="copyPromptBtnText">Kopyahin</span>
+                </button>
+            </div>
+            
+            <div class="bg-slate-950 rounded-xl p-4 sm:p-5 border border-slate-800 relative">
+                <p id="verbatimPromptText" class="text-slate-300 font-mono text-sm leading-relaxed whitespace-pre-wrap select-all">"Pwede mo ba ako gawin ng interactive development para sa html, css, script, ui, vi, tailwind css, responsive navbar, hero section, bootstrap, ai voices, sound effects, music, animation, carousel, realtime current stamp, locally saved and delete storage when offline, refresh page, click again still permanent not erased, simulator engagement, text to link extractor, calculator and etc. ano pa mga next for 100 na pag-aaralan ko pa dito no shortcuts please!!!!!!"</p>
+            </div>
+        </section>
+
+        <!-- DEFINITIONS BREAKDOWN -->
+        <section id="definitionsSection" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-emerald-400"></i> Terminology & Concept Definitions
+                    </h3>
+                    <p class="text-xs text-slate-400">Paliwanag sa bawat feature na binanggit mo sa iyong prompt.</p>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">18 Core Topics Identified</span>
+            </div>
+
+            <!-- Definitions Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="definitionsGrid">
+                <!-- Dynamically Inserted or Pre-rendered -->
+            </div>
+        </section>
+
+        <!-- INTERACTIVE TOOLS SUITE -->
+        <section id="toolsSection" class="space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-toolbox text-cyan-400"></i> Built-in Interactive Tools Suite
+                </h3>
+                <p class="text-xs text-slate-400">Direktang subukan ang mga interactive utilities na hiniling mo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- TOOL 1: Text-to-Link Extractor -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2 text-cyan-400 font-bold text-sm">
+                            <i class="fa-solid fa-link"></i> Text-to-Link Extractor
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">Mag-paste ng text na may URLs para ma-extract at ma-convert sa clickable links.</p>
+                        <textarea id="linkInputText" placeholder="Mag-paste ng text dito... Halimbawa: Bisitahin ang https://google.com at https://github.com para sa mga proyekto." class="w-full h-28 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 transition resize-none"></textarea>
+                    </div>
+                    <button onclick="extractLinks()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs py-2.5 rounded-xl transition shadow-lg shadow-cyan-600/20">
+                        Extract Links Now
+                    </button>
+                    <div id="linkResults" class="bg-slate-950 rounded-xl p-3 border border-slate-800 min-h-[60px] max-h-[120px] overflow-y-auto text-xs space-y-1">
+                        <span class="text-slate-500 italic">Lalabas dito ang extracted URLs...</span>
+                    </div>
+                </div>
+
+                <!-- TOOL 2: Working Calculator -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                        <i class="fa-solid fa-calculator"></i> Interactive Calculator
+                    </div>
+                    <!-- Screen -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-right">
+                        <div id="calcExpr" class="text-[10px] font-mono text-slate-500 h-4 overflow-hidden"></div>
+                        <div id="calcDisplay" class="text-xl font-mono font-bold text-emerald-400 truncate">0</div>
+                    </div>
+                    <!-- Keypad -->
+                    <div class="grid grid-cols-4 gap-1.5 text-xs font-bold">
+                        <button onclick="calcClear()" class="col-span-2 bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 py-2 rounded-lg transition border border-rose-800/50">C</button>
+                        <button onclick="calcOp('/')" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 py-2 rounded-lg transition">÷</button>
+                        <button onclick="calcOp('*')" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 py-2 rounded-lg transition">×</button>
+
+                        <button onclick="calcNum('7')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">7</button>
+                        <button onclick="calcNum('8')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">8</button>
+                        <button onclick="calcNum('9')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">9</button>
+                        <button onclick="calcOp('-')" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 py-2 rounded-lg transition">-</button>
+
+                        <button onclick="calcNum('4')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">4</button>
+                        <button onclick="calcNum('5')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">5</button>
+                        <button onclick="calcNum('6')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">6</button>
+                        <button onclick="calcOp('+')" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 py-2 rounded-lg transition">+</button>
+
+                        <button onclick="calcNum('1')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">1</button>
+                        <button onclick="calcNum('2')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">2</button>
+                        <button onclick="calcNum('3')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">3</button>
+                        <button onclick="calcEquals()" class="row-span-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black rounded-lg transition flex items-center justify-center text-base">=</button>
+
+                        <button onclick="calcNum('0')" class="col-span-2 bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">0</button>
+                        <button onclick="calcNum('.')" class="bg-slate-800/50 hover:bg-slate-800 text-slate-200 py-2 rounded-lg transition">.</button>
+                    </div>
+                </div>
+
+                <!-- TOOL 3: Sound & Animation Engagement Simulator -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2 text-purple-400 font-bold text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Engagement & Sound Simulator
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Pindutin ang mga button para ma-trigger ang Web Audio API sound synthesis at dynamic CSS animations.</p>
+                        
+                        <div class="space-y-2">
+                            <button onclick="playSynthesizedSound(440, 'sine'); triggerAnim('box1')" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 p-2.5 rounded-xl flex items-center justify-between text-xs transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-cyan-400"></i> Beep Sound (440Hz Sine)</span>
+                                <span id="box1" class="w-3 h-3 rounded-full bg-cyan-400 transition-transform"></span>
+                            </button>
+                            <button onclick="playSynthesizedSound(880, 'triangle'); triggerAnim('box2')" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 p-2.5 rounded-xl flex items-center justify-between text-xs transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-bell text-emerald-400"></i> High Bell Sound (880Hz)</span>
+                                <span id="box2" class="w-3 h-3 rounded-full bg-emerald-400 transition-transform"></span>
+                            </button>
+                            <button onclick="playSynthesizedSpeech()" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 p-2.5 rounded-xl flex items-center justify-between text-xs transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-robot text-purple-400"></i> AI Voice Synthesis (Web Speech)</span>
+                                <i class="fa-solid fa-play text-slate-400 text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-slate-500 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-circle-info text-cyan-400"></i> Gawa sa Web Audio API & Web Speech API—ganap na gumagana kahit walang internet connection!
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECURITY VAULT & PASSWORD LOG (MODAL TRIGGERED OR EMBEDDED VIEW) -->
+        <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-rose-400"></i> Two-Tier Password History Vault
+                    </h3>
+                    <p class="text-xs text-slate-400">Kapag MALI ang password, narerecord sa Saved History. Kapag TAMA (Default: <code>1234</code>), permanenteng naililipat sa Deleted Vault.</p>
+                </div>
+                <button onclick="openModal('infoModal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs px-3 py-2 rounded-xl text-slate-200 transition">
+                    <i class="fa-solid fa-expand"></i> Open Vault Dialog Modal
+                </button>
+            </div>
+
+            <!-- Inline Form & Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Action Form -->
+                <div class="lg:col-span-4 bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h4 class="font-bold text-sm text-slate-200 border-b border-slate-800 pb-2">Mag-record o Magbura ng File</h4>
+                    
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">Item / Record Title</label>
+                        <input type="text" id="vaultItemTitle" placeholder="Halimbawa: Project Cache #101" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">Enter Security Password</label>
+                        <input type="password" id="vaultPassword" placeholder="Default Password: 1234" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
+                        <span class="text-[10px] text-slate-500 mt-1 block">*Subukan maglagay ng maling password para makita ang Attempt Log.</span>
+                    </div>
+
+                    <button onclick="processVaultSecurity()" class="w-full bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white font-semibold text-xs py-2.5 rounded-xl shadow-lg transition">
+                        Verify & Execute Action
+                    </button>
+                    <div id="vaultAlert" class="hidden text-xs p-2.5 rounded-lg border"></div>
+                </div>
+
+                <!-- History Display Grid -->
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Failed / Saved History Log -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-clock-rotate-left"></i> Failed Attempts Log
+                                </span>
+                                <span class="text-[10px] bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded" id="failedCount">0 Logs</span>
+                            </div>
+                            <div id="failedLogList" class="space-y-2 max-h-48 overflow-y-auto text-xs pr-1">
+                                <!-- Log entries -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delete Vault (Permanently Saved Delete Log) -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trash-can-arrow-up"></i> Deleted Vault History
+                                </span>
+                                <span class="text-[10px] bg-emerald-400/10 text-emerald-400 px-2 py-0.5 rounded" id="deletedCount">0 Items</span>
+                            </div>
+                            <div id="deletedVaultList" class="space-y-2 max-h-48 overflow-y-auto text-xs pr-1">
+                                <!-- Deleted entries -->
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-800 flex justify-end">
+                            <button onclick="clearAllVaultData()" class="text-[11px] text-rose-400 hover:text-rose-300 transition">
+                                <i class="fa-solid fa-broom"></i> Reset Vault Storage
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 100 STEP WEB DEV & AI ROADMAP -->
+        <section id="roadmapSection" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-400"></i> 100 Web Dev & AI Mastery Roadmap
+                    </h3>
+                    <p class="text-xs text-slate-400">Kumpletong gabay mula fundamentals hanggang advanced tech stacks. Walang shortcuts!</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Progress Bar -->
+                    <div class="w-32 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
+                        <div id="roadmapProgressBar" class="bg-gradient-to-r from-cyan-400 to-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="roadmapProgressText" class="text-xs font-mono font-bold text-cyan-400">0 / 100</span>
+                </div>
+            </div>
+
+            <!-- Roadmap Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmapGrid">
+                <!-- 100 interactive checklist items generated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500 space-y-2">
+        <p>© 2026 Interactive Web Mastery Platform. Naka-persist sa LocalStorage offline man o online.</p>
+        <p class="text-[11px] text-slate-600">Built using HTML, CSS (Tailwind), Native Scripting, Web Speech & Web Audio APIs.</p>
+    </footer>
+
+    <!-- MODAL DIALOG WITH CLICK-OUTSIDE DISMISS -->
+    <div id="infoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-opacity duration-200">
+        <!-- Backdrop Click Receiver handled by wrapper -->
+        <div id="infoModalBackdrop" class="absolute inset-0"></div>
+
+        <!-- Dialog Box Content -->
+        <div class="relative bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-6 shadow-2xl z-10 space-y-4 animate-in fade-in zoom-in duration-200">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-cat text-cyan-400"></i> Security & Dialog System
+                </h3>
+                <!-- Explicit Close Button 'X' -->
+                <button onclick="closeModal('infoModal')" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+                <p>
+                    <strong>Click-Outside Behavior:</strong> Ang modal box na ito ay nagsasara sa dalawang paraan:
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-slate-400">
+                    <li>Pindutin ang <strong>'X' close button</strong> sa itaas na kanan.</li>
+                    <li>O mag-click lang sa **labas** nitong dialog box (sa anumang parte ng backdrop).</li>
+                </ul>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
+                    <span class="font-bold text-cyan-400">Password Rules Summary:</span>
+                    <p class="text-[11px] text-slate-400">
+                        • Correct Password (<code>1234</code>): Inililipat ang record sa <strong>Deleted History Vault</strong> (permanently retained locally).<br>
+                        • Wrong Password: Tina-track at inilalagay ang timestamp sa <strong>Saved Attempt History Log</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Action -->
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeModal('infoModal')" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-4 py-2 rounded-xl transition">
+                    Naintindihan Ko
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & STORAGE ENGINE -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. DATA DEFINITIONS FROM VERBATIM PROMPT
+        // -------------------------------------------------------------
+        const promptDefinitions = [
+            { term: "HTML (HyperText Markup Language)", desc: "Ang kalansay o skeletal structure ng bawat webpage. Ito ang nagtatakda ng mga headings, paragraphs, buttons, at inputs.", icon: "fa-code", color: "text-orange-400" },
+            { term: "CSS (Cascading Style Sheets)", desc: "Ang nagbibigay ng kulay, layout, typography, at pangkalahatang aesthetic design sa HTML elements.", icon: "fa-palette", color: "text-blue-400" },
+            { term: "JavaScript / Script", desc: "Ang utak ng webpage na nagbibigay ng interactivity, logic, data processing, at dynamic action sa user events.", icon: "fa-square-js", color: "text-yellow-400" },
+            { term: "UI (User Interface)", desc: "Ang biswal na anyo ng software—mga button, kulay, typography, at layouts na nakikita at ginagalawan ng user.", icon: "fa-display", color: "text-purple-400" },
+            { term: "VI (Visual Identity)", desc: "Ang pangkalahatang branding look-and-feel kasama ang logo, thematic colors, gradients, at visual hierarchy.", icon: "fa-eye", color: "text-pink-400" },
+            { term: "Tailwind CSS", desc: "Isang utility-first CSS framework para sa mabilisang styling gamit ang pre-built classes tulad ng flex, grid, p-4, text-center.", icon: "fa-wind", color: "text-cyan-400" },
+            { term: "Responsive Navbar", desc: "Navigation bar na awtomatikong umaangkop sa sukat ng screen (mobile, tablet, desktop) nang walang horizontal scroll.", icon: "fa-bars", color: "text-emerald-400" },
+            { term: "Hero Section", desc: "Ang pangunahing banner sa tuktok ng website na agad na pumupukaw ng atensyon ng bisita gamit ang malaking pamagat.", icon: "fa-star", color: "text-amber-400" },
+            { term: "Bootstrap", desc: "Isang sikat na CSS component framework na nagbibigay ng ready-to-use grids, modals, at UI elements.", icon: "fa-bootstrap", color: "text-indigo-400" },
+            { term: "AI Voices / Web Speech API", desc: "Teknolohiya na nagpapahintulot sa browser na magsalita (Text-to-Speech) o makinig sa boses ng tao.", icon: "fa-robot", color: "text-teal-400" },
+            { term: "Sound Effects (SFX) & Music", desc: "Web Audio synthesis o audio playback para sa sound cues kapag nagki-click o nagno-notify sa app.", icon: "fa-music", color: "text-rose-400" },
+            { term: "CSS Animations", desc: "Mga galaw at transitions (keyframes, hover effects, fade-in) na nagbibigay-buhay sa mga elemento sa screen.", icon: "fa-film", color: "text-fuchsia-400" },
+            { term: "Carousel", desc: "Isang interactive slider o slideshow para sa pagpapakita ng maramihang litrato o card sa limitadong espasyo.", icon: "fa-images", color: "text-sky-400" },
+            { term: "Realtime Timestamp", desc: "Live clock system na nag-a-update bawat segundo gamit ang JavaScript `setInterval` at Date object.", icon: "fa-clock", color: "text-emerald-400" },
+            { term: "LocalStorage Retention", desc: "Browser database capability na nagtatabi ng data kahit i-refresh ang page o kahit walang internet connection (offline).", icon: "fa-database", color: "text-cyan-400" },
+            { term: "Simulator Engagement", desc: "Interactive testing sandbox na nagbibigay ng instant visual o auditory feedback sa bawat aksyon ng user.", icon: "fa-gamepad", color: "text-violet-400" },
+            { term: "Text-to-Link Extractor", desc: "Isang regex utility na nagha-hanap ng raw URLs sa anumang talata at ginagawang clickable hyperlinks.", icon: "fa-link", color: "text-lime-400" },
+            { term: "Interactive Calculator", desc: "Isang built-in tool para sa pagkakalkula ng mathematical operations sa loob mismo ng application UI.", icon: "fa-calculator", color: "text-yellow-400" }
+        ];
+
+        // 100 Web Dev & AI Mastery Steps Checklist
+        const roadmapSteps = [
+            // 1-15 Fundamentals
+            "1. Semantic HTML5 Tags (header, nav, section, article)",
+            "2. HTML Forms & Advanced Input Types",
+            "3. CSS Box Model (Margin, Border, Padding, Content)",
+            "4. CSS Flexbox Layout Mastery",
+            "5. CSS Grid Layout System",
+            "6. CSS Variables (Custom Properties)",
+            "7. Responsive Web Design & Media Queries",
+            "8. JavaScript Variables (let, const) & Data Types",
+            "9. JS Functions & Arrow Syntax",
+            "10. DOM Manipulation & Event Listeners",
+            "11. Arrays & Higher-Order Methods (map, filter, reduce)",
+            "12. Objects & Destructuring",
+            "13. ES6 Modules (import / export)",
+            "14. JSON Parsing & Stringification",
+            "15. LocalStorage & SessionStorage API",
+            
+            // 16-30 Styling & UI Frameworks
+            "16. Tailwind CSS Utility-First Principles",
+            "17. Tailwind Custom Configuration & Plugins",
+            "18. Bootstrap Grid System & Components",
+            "19. CSS Transitions & Keyframe Animations",
+            "20. Dark Mode Implementation Techniques",
+            "21. Typography & Web Font Optimization",
+            "22. SVG Manipulation & Inline Animations",
+            "23. CSS Container Queries",
+            "24. UI/UX Accessibility (a11y) & ARIA Attributes",
+            "25. Glassmorphism & Modern UI Design Tokens",
+            "26. Responsive Navigation Patterns",
+            "27. HTML Canvas 2D Rendering Basics",
+            "28. Icon Fonts & Vector Libraries (FontAwesome/Lucide)",
+            "29. Form Validation Techniques (Client-side)",
+            "30. Micro-interactions & Visual Feedback",
+
+            // 31-50 Asynchronous JS & Web APIs
+            "31. Promises & Async/Await Logic",
+            "32. Fetch API & RESTful Endpoints Integration",
+            "33. Error Handling with Try/Catch Blocks",
+            "34. Web Audio API Sound Synthesis",
+            "35. Web Speech API (Text-to-Speech & Speech Recognition)",
+            "36. Geolocation API",
+            "37. Clipboard API for Text Copying",
+            "38. Drag and Drop HTML5 API",
+            "39. Web Workers for Multi-threading",
+            "40. Intersection Observer API (Lazy Loading)",
+            "41. Resize Observer API",
+            "42. IndexedDB for Advanced Offline Storage",
+            "43. Service Workers & Offline Caching",
+            "44. Progressive Web Apps (PWA) Manifest & Setup",
+            "45. Regex for Pattern Matching & Link Extraction",
+            "46. URL SearchParams API",
+            "47. History API & Single-Page Routing",
+            "48. Custom Browser Event Dispatching",
+            "49. Canvas Image Manipulation",
+            "50. Web Sockets for Realtime Communication",
+
+            // 51-70 Modern Frontend Ecosystem
+            "51. Git Fundamentals & Version Control",
+            "52. GitHub Workflow, Pull Requests & Actions",
+            "53. Package Managers (NPM, YARN, PNPM)",
+            "54. Build Tools (Vite, Webpack, ESBuild)",
+            "55. React Fundamentals & JSX Syntax",
+            "56. React Hooks (useState, useEffect, useRef)",
+            "57. React State Management (Context API / Zustand)",
+            "58. Next.js App Router & Server Components",
+            "59. Vue.js Basics & Composition API",
+            "60. Svelte Framework Concepts",
+            "61. TypeScript Basics & Type Interfaces",
+            "62. Component Driven Development (Storybook)",
+            "63. Testing with Jest & React Testing Library",
+            "64. End-to-End Testing with Cypress / Playwright",
+            "65. Headless UI & Radix Primitives",
+            "66. Framer Motion for React Animations",
+            "67. State Machines (XState Concepts)",
+            "68. Web Performance Profiling & Lighthouse",
+            "69. Core Web Vitals Optimization",
+            "70. Security Best Practices (XSS & CSRF Prevention)",
+
+            // 71-85 Backend & AI API Integrations
+            "71. Node.js Environment & Runtime Basics",
+            "72. Express.js Framework & API Routing",
+            "73. Database Basics (PostgreSQL / MongoDB)",
+            "74. ORMs (Prisma / Mongoose)",
+            "75. User Authentication (JWT, OAuth, NextAuth)",
+            "76. OpenAI API & Prompt Engineering Syntax",
+            "77. Streaming AI Responses via Server-Sent Events (SSE)",
+            "78. Vector Databases & Embeddings (Pinecone / Supabase)",
+            "79. LangChain & AI Agent Architecture Basics",
+            "80. Hugging Face Transformers in JS",
+            "81. Web LLMs running locally in Browser (WebGPU)",
+            "82. Building AI Voice Chatbot Interfaces",
+            "83. Audio Visualizers with Web Audio API",
+            "84. Serverless Functions (Vercel / Cloudflare Workers)",
+            "85. Docker Containers Basics for Web Apps",
+
+            // 86-100 Advanced Graphics, XR & Architectural Mastery
+            "86. Three.js & 3D Web Graphics Basics",
+            "87. WebGL Shaders & Custom Renderers",
+            "88. WebXR & Augmented Reality Interfaces",
+            "89. Micro-Frontends Architecture",
+            "90. Server-Side Rendering vs Static Site Generation",
+            "91. WebAssembly (Wasm) Integration",
+            "92. Real-time Collaboration (CRDTs & Yjs)",
+            "93. Web Security Headers & CORS Configuration",
+            "94. Advanced Offline Storage Sync Strategies",
+            "95. Building Custom Browser Extensions",
+            "96. Electron / Tauri for Cross-Platform Desktop Apps",
+            "97. React Native / Expo for Mobile Apps",
+            "98. DevOps CI/CD Pipelines for Frontend Projects",
+            "99. Code Splitting & Dynamic Imports Optimization",
+            "100. Full-Stack AI Application Deployment & Maintenance"
+        ];
+
+        // -------------------------------------------------------------
+        // 2. REALTIME TIMESTAMP CLOCK
+        // -------------------------------------------------------------
+        function updateTimestamp() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const formatted = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            document.getElementById('liveTimestamp').innerText = formatted;
+        }
+        setInterval(updateTimestamp, 1000);
+        updateTimestamp();
+
+        // -------------------------------------------------------------
+        // 3. RENDER DEFINITIONS & ROADMAP
+        // -------------------------------------------------------------
+        function renderDefinitions() {
+            const grid = document.getElementById('definitionsGrid');
+            grid.innerHTML = promptDefinitions.map(def => `
+                <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl space-y-2 hover:border-slate-700 transition">
+                    <div class="flex items-center gap-2.5 font-bold text-sm text-slate-200">
+                        <i class="fa-solid ${def.icon} ${def.color}"></i>
+                        <span>${def.term}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">${def.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        let completedRoadmapItems = JSON.parse(localStorage.getItem('dev_roadmap_checked') || '[]');
+
+        function renderRoadmap() {
+            const grid = document.getElementById('roadmapGrid');
+            grid.innerHTML = roadmapSteps.map((step, idx) => {
+                const isChecked = completedRoadmapItems.includes(idx);
+                return `
+                    <label class="flex items-start gap-2.5 bg-slate-950 border ${isChecked ? 'border-emerald-500/40 bg-emerald-950/10' : 'border-slate-800'} p-3 rounded-xl cursor-pointer hover:border-slate-700 transition select-none">
+                        <input type="checkbox" onchange="toggleRoadmapStep(${idx})" ${isChecked ? 'checked' : ''} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-cyan-500 focus:ring-0 focus:ring-offset-0">
+                        <span class="text-xs ${isChecked ? 'line-through text-slate-500' : 'text-slate-300'}">${step}</span>
+                    </label>
+                `;
+            }).join('');
+            updateRoadmapProgress();
+        }
+
+        function toggleRoadmapStep(index) {
+            if (completedRoadmapItems.includes(index)) {
+                completedRoadmapItems = completedRoadmapItems.filter(i => i !== index);
+            } else {
+                completedRoadmapItems.push(index);
+            }
+            localStorage.setItem('dev_roadmap_checked', JSON.stringify(completedRoadmapItems));
+            renderRoadmap();
+        }
+
+        function updateRoadmapProgress() {
+            const count = completedRoadmapItems.length;
+            const pct = (count / 100) * 100;
+            document.getElementById('roadmapProgressBar').style.width = `${pct}%`;
+            document.getElementById('roadmapProgressText').innerText = `${count} / 100`;
+        }
+
+        // -------------------------------------------------------------
+        // 4. VERBATIM PROMPT COPYING
+        // -------------------------------------------------------------
+        function copyVerbatimPrompt() {
+            const text = document.getElementById('verbatimPromptText').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btnText = document.getElementById('copyPromptBtnText');
+            btnText.innerText = "Na-copy Na!";
+            setTimeout(() => { btnText.innerText = "Kopyahin"; }, 2000);
+        }
+
+        // -------------------------------------------------------------
+        // 5. INTERACTIVE TOOLS LOGIC
+        // -------------------------------------------------------------
+        // Tool 1: Link Extractor
+        function extractLinks() {
+            const text = document.getElementById('linkInputText').value;
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = text.match(urlRegex);
+            const container = document.getElementById('linkResults');
+
+            if (!matches || matches.length === 0) {
+                container.innerHTML = `<span class="text-rose-400">Walang nahanap na URLs sa ipinasok na text.</span>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(url => `
+                <div class="truncate">
+                    <a href="${url}" target="_blank" class="text-cyan-400 underline hover:text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${url}
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Tool 2: Calculator Engine
+        let calcCurrentExpr = '';
+        function calcNum(num) {
+            calcCurrentExpr += num;
+            updateCalcDisplay();
+        }
+        function calcOp(op) {
+            calcCurrentExpr += op;
+            updateCalcDisplay();
+        }
+        function calcClear() {
+            calcCurrentExpr = '';
+            document.getElementById('calcExpr').innerText = '';
+            document.getElementById('calcDisplay').innerText = '0';
+        }
+        function calcEquals() {
+            try {
+                // Safe basic evaluation for simple operations
+                const sanitized = calcCurrentExpr.replace(/[^0-9+\-*/.]/g, '');
+                const res = Function(`'use strict'; return (${sanitized})`)();
+                document.getElementById('calcExpr').innerText = calcCurrentExpr + ' =';
+                document.getElementById('calcDisplay').innerText = res;
+                calcCurrentExpr = String(res);
+            } catch (e) {
+                document.getElementById('calcDisplay').innerText = 'Error';
+                calcCurrentExpr = '';
+            }
+        }
+        function updateCalcDisplay() {
+            document.getElementById('calcDisplay').innerText = calcCurrentExpr || '0';
+        }
+
+        // Tool 3: Web Audio & Speech Simulator
+        function playSynthesizedSound(freq, type) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq || 440, ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e) {
+                console.log('Audio Context Not Allowed yet.');
+            }
+        }
+
+        function playSynthesizedSpeech() {
+            if ('speechSynthesis' in window) {
+                const text = "Magandang araw! Handa ka na bang mag-aral ng 100 web development topics?";
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH';
+                utterance.rate = 1.0;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Speech Synthesis is not supported in this browser.");
+            }
+        }
+
+        function triggerAnim(elemId) {
+            const el = document.getElementById(elemId);
+            if (el) {
+                el.classList.add('scale-150', 'bg-cyan-300');
+                setTimeout(() => {
+                    el.classList.remove('scale-150', 'bg-cyan-300');
+                }, 300);
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 6. MODAL SYSTEM WITH CLICK-OUTSIDE DISMISS
+        // -------------------------------------------------------------
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Event listener for click-outside backdrop modal close
+        document.getElementById('infoModalBackdrop').addEventListener('click', function() {
+            closeModal('infoModal');
+        });
+
+        // -------------------------------------------------------------
+        // 7. TWO-TIER PASSWORD VAULT SECURITY SYSTEM
+        // -------------------------------------------------------------
+        let failedAttempts = JSON.parse(localStorage.getItem('dev_vault_failed') || '[]');
+        let deletedVault = JSON.parse(localStorage.getItem('dev_vault_deleted') || '[]');
+
+        function processVaultSecurity() {
+            const itemInput = document.getElementById('vaultItemTitle');
+            const passInput = document.getElementById('vaultPassword');
+            const alertBox = document.getElementById('vaultAlert');
+
+            const title = itemInput.value.trim() || 'Untitled Session Item';
+            const pass = passInput.value.trim();
+            const now = new Date().toLocaleString();
+
+            if (!pass) {
+                showAlert('Mangyaring maglagay ng password!', 'border-amber-800 bg-amber-950/40 text-amber-300');
+                return;
+            }
+
+            // DEFAULT CORRECT PASSWORD IS '1234'
+            if (pass === '1234') {
+                // Correct Password -> Moves to Delete Vault Permanently Saved
+                const record = { title, timestamp: now, id: Date.now() };
+                deletedVault.unshift(record);
+                localStorage.setItem('dev_vault_deleted', JSON.stringify(deletedVault));
+
+                showAlert('✓ TAMA ANG PASSWORD! Naitabi sa Deleted History Vault permanently.', 'border-emerald-800 bg-emerald-950/40 text-emerald-300');
+                itemInput.value = '';
+                passInput.value = '';
+            } else {
+                // Wrong Password -> Log into Saved Attempt History Log
+                const record = { title, attemptPass: pass, timestamp: now, id: Date.now() };
+                failedAttempts.unshift(record);
+                localStorage.setItem('dev_vault_failed', JSON.stringify(failedAttempts));
+
+                showAlert('✕ MALI ANG PASSWORD! Naitala ang subok sa Saved Attempt History Log.', 'border-rose-800 bg-rose-950/40 text-rose-300');
+                passInput.value = '';
+            }
+
+            renderVaultLists();
+        }
+
+        function showAlert(msg, classes) {
+            const alertBox = document.getElementById('vaultAlert');
+            alertBox.className = `text-xs p-2.5 rounded-lg border ${classes}`;
+            alertBox.innerText = msg;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => { alertBox.classList.add('hidden'); }, 4000);
+        }
+
+        function renderVaultLists() {
+            // Render Failed Log
+            const failedContainer = document.getElementById('failedLogList');
+            document.getElementById('failedCount').innerText = `${failedAttempts.length} Logs`;
+            if (failedAttempts.length === 0) {
+                failedContainer.innerHTML = `<span class="text-slate-600 italic">Walang failed logs.</span>`;
+            } else {
+                failedContainer.innerHTML = failedAttempts.map(item => `
+                    <div class="bg-slate-900 p-2 rounded-lg border border-slate-800/80 space-y-0.5">
+                        <div class="font-semibold text-slate-300">${item.title}</div>
+                        <div class="text-[10px] text-amber-400/80">Attempt Pass: "${item.attemptPass}"</div>
+                        <div class="text-[9px] text-slate-500 font-mono">${item.timestamp}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Deleted Vault
+            const deletedContainer = document.getElementById('deletedVaultList');
+            document.getElementById('deletedCount').innerText = `${deletedVault.length} Items`;
+            if (deletedVault.length === 0) {
+                deletedContainer.innerHTML = `<span class="text-slate-600 italic">Walang deleted vault records.</span>`;
+            } else {
+                deletedContainer.innerHTML = deletedVault.map(item => `
+                    <div class="bg-slate-900 p-2 rounded-lg border border-slate-800/80 space-y-0.5">
+                        <div class="font-semibold text-slate-300">${item.title}</div>
+                        <div class="text-[10px] text-emerald-400">Permanently Stored Delete Record</div>
+                        <div class="text-[9px] text-slate-500 font-mono">${item.timestamp}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Total Record Count update in Hero
+            document.getElementById('recordCount').innerText = failedAttempts.length + deletedVault.length;
+        }
+
+        function clearAllVaultData() {
+            if (confirm("Sigurado ka bang gusto mong i-clear ang lahat ng saved vault records sa LocalStorage?")) {
+                failedAttempts = [];
+                deletedVault = [];
+                localStorage.removeItem('dev_vault_failed');
+                localStorage.removeItem('dev_vault_deleted');
+                renderVaultLists();
+            }
+        }
+
+        // INITIALIZE ON LOAD
+        window.onload = function() {
+            renderDefinitions();
+            renderRoadmap();
+            renderVaultLists();
+        };
+    </script>
+</body>
+</html>
